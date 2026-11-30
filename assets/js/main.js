@@ -181,19 +181,26 @@
     });
   }
 
-  /* ---------- hero sparkle field ---------- */
-  const field = document.querySelector("[data-sparkle-field]");
-  if (field && !reduceMotion) {
-    const glyphs = ["✦", "✧", "⋆", "✶"];
-    for (let i = 0; i < 14; i++) {
+  /* ---------- hero starfield: pink + gold twinkles ---------- */
+  const starLayer = document.querySelector("[data-starfield]");
+  if (starLayer) {
+    const glyphs = ["✦", "✧", "⋆", "✶", "✧", "✦"];
+    const colors = ["var(--star-pink)", "var(--star-gold)"];
+    const rand = (min, max) => min + Math.random() * (max - min);
+    const count = 18;
+    for (let i = 0; i < count; i++) {
       const s = document.createElement("span");
-      s.className = "hero__sparkle";
+      s.className = "star";
       s.textContent = glyphs[i % glyphs.length];
-      s.style.left = `${Math.random() * 94 + 2}%`;
-      s.style.top = `${Math.random() * 88 + 4}%`;
-      s.style.animationDelay = `${(Math.random() * 3.2).toFixed(2)}s`;
-      s.style.fontSize = `${9 + Math.round(Math.random() * 12)}px`;
-      field.appendChild(s);
+      s.style.left = `${rand(1, 99).toFixed(2)}%`;
+      s.style.top = `${rand(2, 98).toFixed(2)}%`;
+      s.style.color = colors[i % colors.length];
+      s.style.fontSize = `${rand(7, 16).toFixed(1)}px`;
+      s.style.setProperty("--twinkle-dur", `${rand(4.5, 9).toFixed(2)}s`);
+      s.style.setProperty("--drift-dur", `${rand(9, 16).toFixed(2)}s`);
+      s.style.animationDelay = `${rand(0, 6).toFixed(2)}s, ${rand(0, 8).toFixed(2)}s`;
+      if (reduceMotion) s.style.animation = "none";
+      starLayer.appendChild(s);
     }
   }
 

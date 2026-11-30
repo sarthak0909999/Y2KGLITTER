@@ -15,6 +15,8 @@
   --ink-faint:    #6f4d68;   /* AA-safe on paper, blush AND lilac */
   --gold:         #8f6a1f;   /* text-safe gold — 4.7:1 AA on paper */
   --gold-bright:  #e8b84b;   /* decorative only, never body text */
+  --star-pink:    #f2a9c4;   /* starfield glints */
+  --star-gold:    #e8b84b;   /* starfield glints */
   --white:        #ffffff;
 
   /* type */
@@ -213,17 +215,80 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   max-width: 1440px; margin: 0 auto;
   overflow: visible;
 }
-.hero__sparkles { position: absolute; inset: 0; pointer-events: none; }
-.hero__sparkle {
-  position: absolute; color: var(--gold-bright); font-size: 14px;
-  animation: twinkle 3.2s ease-in-out infinite;
+/* ---------- hero starfield: soft pink/gold twinkle background ---------- */
+.starfield {
+  position: absolute; inset: 0; z-index: 0;
+  pointer-events: none; overflow: hidden;
+}
+.hero__inner, .hero__collage, .hero__scroll-hint { position: relative; z-index: 1; }
+
+/* two soft blurred glows breathing underneath everything */
+.starfield__glow {
+  position: absolute; border-radius: 50%;
+  filter: blur(70px); opacity: .5;
+  will-change: opacity;
+  animation: glow-breathe 14s ease-in-out infinite;
+}
+.starfield__glow--pink {
+  width: 46%; aspect-ratio: 1; top: 2%; left: 4%;
+  background: radial-gradient(circle, rgba(242,169,196,.55), transparent 65%);
+}
+.starfield__glow--lilac {
+  width: 42%; aspect-ratio: 1; bottom: 4%; right: 3%;
+  background: radial-gradient(circle, rgba(206,182,232,.5), transparent 65%);
+  animation-delay: -7s;
+}
+@keyframes glow-breathe { 0%, 100% { opacity: .3; } 50% { opacity: .62; } }
+
+/* far dust: tiny css dots, one slow collective pulse */
+.starfield__dust {
+  position: absolute; inset: 0; opacity: .4;
+  background-image:
+    radial-gradient(1.6px 1.6px at 8% 18%,  rgba(242,169,196,.95), transparent 100%),
+    radial-gradient(1.3px 1.3px at 21% 62%, rgba(232,184,75,.9),  transparent 100%),
+    radial-gradient(1.6px 1.6px at 34% 12%, rgba(242,169,196,.9),  transparent 100%),
+    radial-gradient(1.2px 1.2px at 47% 78%, rgba(232,184,75,.85), transparent 100%),
+    radial-gradient(1.7px 1.7px at 58% 24%, rgba(242,169,196,.85), transparent 100%),
+    radial-gradient(1.3px 1.3px at 66% 55%, rgba(232,184,75,.9),  transparent 100%),
+    radial-gradient(1.5px 1.5px at 74% 16%, rgba(242,169,196,.9),  transparent 100%),
+    radial-gradient(1.2px 1.2px at 82% 70%, rgba(232,184,75,.85), transparent 100%),
+    radial-gradient(1.6px 1.6px at 91% 32%, rgba(242,169,196,.9),  transparent 100%),
+    radial-gradient(1.4px 1.4px at 95% 88%, rgba(232,184,75,.8),  transparent 100%),
+    radial-gradient(1.3px 1.3px at 14% 88%, rgba(232,184,75,.8),  transparent 100%),
+    radial-gradient(1.5px 1.5px at 28% 40%, rgba(242,169,196,.75), transparent 100%),
+    radial-gradient(1.2px 1.2px at 41% 33%, rgba(232,184,75,.75), transparent 100%),
+    radial-gradient(1.4px 1.4px at 53% 92%, rgba(242,169,196,.8),  transparent 100%),
+    radial-gradient(1.3px 1.3px at 71% 44%, rgba(232,184,75,.8),  transparent 100%),
+    radial-gradient(1.5px 1.5px at 88% 60%, rgba(242,169,196,.75), transparent 100%);
+  will-change: opacity;
+  animation: dust-twinkle 8s ease-in-out infinite alternate;
+}
+@keyframes dust-twinkle { 0% { opacity: .22; } 100% { opacity: .55; } }
+
+/* near glyph sparkles: pink + gold, soft glow, quiet opacity band */
+.star {
+  position: absolute;
+  text-shadow: 0 0 6px currentColor, 0 0 16px currentColor;
+  animation:
+    star-twinkle var(--twinkle-dur, 6s) ease-in-out infinite,
+    star-drift var(--drift-dur, 12s) ease-in-out infinite;
   will-change: transform, opacity;
 }
-@keyframes twinkle {
-  0%, 100% { transform: scale(.6) rotate(0deg); opacity: .25; }
-  50%      { transform: scale(1.15) rotate(20deg); opacity: 1; }
+@keyframes star-twinkle {
+  0%, 100% { opacity: .1;  transform: scale(.65); }
+  50%      { opacity: .5;  transform: scale(1.1); }
 }
-@media (prefers-reduced-motion: reduce) { .hero__sparkle { animation: none; opacity: .7; } }
+@keyframes star-drift {
+  0%, 100% { translate: 0 0; }
+  33%      { translate: 5px -8px; }
+  66%      { translate: -4px 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .starfield__glow { animation: none; opacity: .32; }
+  .starfield__dust { animation: none; opacity: .3; }
+  .star { animation: none; opacity: .3; }
+}
 
 .hero__kicker {
   font-size: clamp(.85rem, 1.4vw, 1.02rem);
