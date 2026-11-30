@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" role="img" aria-label="Pink winged heart">
+  <defs>
+    <linearGradient id="whG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9ec7"/>
+      <stop offset="1" stop-color="#d63b80"/>
+    </linearGradient>
+    <filter id="whGrain" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .3 0"/>
+      <feComposite in2="SourceGraphic" operator="in" result="g"/>
+      <feBlend in="SourceGraphic" in2="g" mode="screen"/>
+    </filter>
+  </defs>
+  <g filter="url(#whGrain)">
+    <!-- left wing feathers -->
+    <path d="M116 70 Q92 40 58 30 Q64 52 52 66 Q76 74 96 86 Z" fill="url(#whG)"/>
+    <path d="M112 84 Q84 62 48 54 Q56 78 46 94 Q74 96 98 100 Z" fill="#f06aa4"/>
+    <path d="M110 98 Q86 88 56 84 Q66 106 58 120 Q86 116 106 112 Z" fill="url(#whG)"/>
+    <!-- right wing feathers -->
+    <path d="M124 70 Q148 40 182 30 Q176 52 188 66 Q164 74 144 86 Z" fill="url(#whG)"/>
+    <path d="M128 84 Q156 62 192 54 Q184 78 194 94 Q166 96 142 100 Z" fill="#f06aa4"/>
+    <path d="M130 98 Q154 88 184 84 Q174 106 182 120 Q154 116 134 112 Z" fill="url(#whG)"/>
+    <!-- heart -->
+    <path d="M120 58 C113 44 90 47 90 64 C90 79 108 90 120 99 C132 90 150 79 150 64 C150 47 127 44 120 58 Z" fill="#ff7fb0"/>
+    <path d="M120 58 C113 44 90 47 90 64 C90 79 108 90 120 99 C132 90 150 79 150 64 C150 47 127 44 120 58 Z" fill="none" stroke="#ffd7ea" stroke-width="2"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="120" cy="66" r="2.6"/><circle cx="110" cy="74" r="1.8"/><circle cx="130" cy="74" r="1.8"/>
+    <circle cx="66" cy="46" r="1.8"/><circle cx="174" cy="46" r="1.8"/>
+    <circle cx="62" cy="72" r="1.5"/><circle cx="178" cy="72" r="1.5"/>
+    <circle cx="78" cy="98" r="1.5"/><circle cx="162" cy="98" r="1.5"/>
+  </g>
+</svg>

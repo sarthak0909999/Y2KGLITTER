@@ -653,6 +653,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 /* ---------- cute sticker accents ---------- */
+.sticker, .hero__sticker, .site-footer__wing { display: inline-block; }
+.sticker img, .hero__sticker img, .site-footer__wing img { display: block; width: 100%; height: auto; }
 .sticker {
   position: absolute;
   filter: drop-shadow(0 3px 6px rgba(150, 90, 130, .22));
@@ -666,9 +668,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   font-size: 26px;
   animation-delay: .8s;
 }
+.sticker--fly {
+  top: -4px; right: 14%;
+  width: 96px;
+  animation-delay: 1.2s;
+}
 .sticker--heart {
-  top: 4px; right: 20%;
-  font-size: 24px; color: var(--star-pink);
+  top: 0; right: 16%;
+  width: 78px;
   animation-delay: 1.6s;
 }
 .wholesale__copy { position: relative; }
@@ -676,11 +683,26 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   top: -34px; right: 8%;
   font-size: 28px;
 }
-@media (prefers-reduced-motion: reduce) { .sticker { animation: none; } }
+.hero__sticker--star { width: 108px; }
+.hero__sticker--lotus { width: 128px; }
+.site-footer__inner { position: relative; }
+.site-footer__wing {
+  position: absolute; top: 6px; right: 10%;
+  width: 140px; opacity: .95;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, .35));
+  animation: bob 7s ease-in-out infinite 1s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sticker, .site-footer__wing { animation: none; }
+}
 @media (max-width: 760px) {
   .sticker--disco { right: 6%; font-size: 22px; }
-  .sticker--heart { right: 8%; font-size: 20px; }
+  .sticker--fly { right: 4%; width: 72px; }
+  .sticker--heart { right: 6%; width: 58px; top: 8px; }
   .sticker--bow { top: -26px; right: 2%; font-size: 24px; }
+  .hero__sticker--star { width: 76px; }
+  .hero__sticker--lotus { width: 92px; }
+  .site-footer__wing { width: 96px; right: 4%; }
 }
 
 /* ---------- click burst (hearts + sparkles on dm buttons) ---------- */

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Pink heart scroll">
+  <defs>
+    <linearGradient id="heartG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9ec7"/>
+      <stop offset="1" stop-color="#d63b80"/>
+    </linearGradient>
+    <filter id="scrollGrain" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .3 0"/>
+      <feComposite in2="SourceGraphic" operator="in" result="g"/>
+      <feBlend in="SourceGraphic" in2="g" mode="screen"/>
+    </filter>
+  </defs>
+  <g filter="url(#scrollGrain)">
+    <!-- swirly vine -->
+    <path d="M100 178 Q60 168 52 132 Q44 96 78 88 Q112 80 106 116 Q100 148 72 148 Q56 148 58 128" fill="none" stroke="#c2306e" stroke-width="5" stroke-linecap="round"/>
+    <path d="M100 178 Q140 168 148 132 Q156 96 122 88 Q88 80 94 116 Q100 148 128 148 Q144 148 142 128" fill="none" stroke="#c2306e" stroke-width="5" stroke-linecap="round"/>
+    <path d="M100 178 Q100 150 100 120" fill="none" stroke="#c2306e" stroke-width="5" stroke-linecap="round"/>
+    <!-- hearts -->
+    <path d="M100 60 C92 44 66 48 66 68 C66 86 88 98 100 108 C112 98 134 88 134 68 C134 48 108 44 100 60 Z" fill="url(#heartG)"/>
+    <path d="M46 116 C42 108 32 110 32 120 C32 130 44 136 50 142 C56 136 68 130 68 120 C68 110 58 108 54 116 Z" fill="url(#heartG)"/>
+    <path d="M154 116 C150 108 140 110 140 120 C140 130 152 136 158 142 C164 136 176 130 176 120 C176 110 166 108 162 116 Z" fill="url(#heartG)"/>
+    <path d="M100 160 C97 154 89 155 89 162 C89 169 97 173 101 177 C105 173 113 169 113 162 C113 155 105 154 102 160 Z" fill="#f7a8cc"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="100" cy="70" r="2.6"/><circle cx="100" cy="90" r="2"/><circle cx="90" cy="76" r="1.6"/><circle cx="110" cy="80" r="1.6"/>
+    <circle cx="50" cy="122" r="1.8"/><circle cx="150" cy="122" r="1.8"/>
+  </g>
+</svg>
