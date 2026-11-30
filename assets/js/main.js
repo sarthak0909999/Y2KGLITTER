@@ -204,30 +204,42 @@
     }
   }
 
-  /* ---------- ambient sparkle field: self-driving dots ---------- */
+  /* ---------- ambient sparkle field: self-driving asterisks ---------- */
   const ambient = document.querySelector("[data-ambient]");
   if (ambient) {
-    const colors = ["#f2a9c4", "#e8b84b"];
     const rand = (min, max) => min + Math.random() * (max - min);
-    const DOTS = 26; // light on purpose — background texture, not a light show
-    const glyphIdx = new Set([3, 8, 14, 20]); // a few glyph glints among the dots
-    for (let i = 0; i < DOTS; i++) {
-      const d = document.createElement("span");
-      const isGlyph = glyphIdx.has(i);
-      d.className = "ambient__dot" + (isGlyph ? " ambient__dot--glyph" : "");
-      if (isGlyph) d.textContent = Math.random() > 0.5 ? "✦" : "✧";
-      d.style.setProperty("--x", `${rand(0, 100).toFixed(2)}%`);
-      d.style.setProperty("--y", `${rand(0, 100).toFixed(2)}%`);
-      d.style.setProperty("--dot-color", colors[i % colors.length]);
-      d.style.setProperty("--peak", rand(0.22, 0.45).toFixed(2));
-      d.style.setProperty("--twinkle-dur", `${rand(3.5, 7).toFixed(2)}s`);
-      d.style.setProperty("--float-dur", `${rand(9, 18).toFixed(2)}s`);
-      d.style.setProperty("--delay", `${rand(0, 6).toFixed(2)}s`);
-      d.style.setProperty("--drift-x", `${rand(-26, 26).toFixed(1)}px`);
-      d.style.setProperty("--drift-y", `${rand(-34, -10).toFixed(1)}px`);
-      if (isGlyph) d.style.setProperty("--glyph-size", `${rand(8, 13).toFixed(1)}px`);
-      else d.style.setProperty("--size", `${rand(3, 6.5).toFixed(1)}px`);
-      ambient.appendChild(d);
+    // gold-dominant with pink accents, like the reference field
+    const SPARKS = 88;
+    for (let i = 0; i < SPARKS; i++) {
+      const s = document.createElement("span");
+      s.className = "ambient__spark";
+      const size = rand(5, 11);
+      s.style.setProperty("--x", `${rand(0, 100).toFixed(2)}%`);
+      s.style.setProperty("--y", `${rand(0, 100).toFixed(2)}%`);
+      s.style.setProperty("--size", `${size.toFixed(1)}px`);
+      s.style.setProperty("--arm", `${rand(1.1, 1.8).toFixed(2)}px`);
+      s.style.setProperty("--spark-color", Math.random() < 0.72 ? "#e8b84b" : "#f2a9c4");
+      s.style.setProperty("--peak", rand(0.3, 0.6).toFixed(2));
+      s.style.setProperty("--twinkle-dur", `${rand(2.8, 6).toFixed(2)}s`);
+      s.style.setProperty("--float-dur", `${rand(10, 20).toFixed(2)}s`);
+      s.style.setProperty("--delay", `${rand(0, 6).toFixed(2)}s`);
+      s.style.setProperty("--drift-x", `${rand(-20, 20).toFixed(1)}px`);
+      s.style.setProperty("--drift-y", `${rand(-26, -8).toFixed(1)}px`);
+      ambient.appendChild(s);
+    }
+    // a few floating sticker accents, like the reference's scattered emojis
+    const stickers = ["🦋", "🌷", "🌸", "✿"];
+    for (let i = 0; i < 4; i++) {
+      const st = document.createElement("span");
+      st.className = "ambient__sticker";
+      st.textContent = stickers[i % stickers.length];
+      st.style.setProperty("--x", `${rand(6, 92).toFixed(1)}%`);
+      st.style.setProperty("--y", `${rand(8, 88).toFixed(1)}%`);
+      st.style.setProperty("--sticker-size", `${rand(14, 20).toFixed(1)}px`);
+      st.style.setProperty("--sticker-peak", rand(0.35, 0.55).toFixed(2));
+      st.style.setProperty("--sticker-dur", `${rand(8, 13).toFixed(2)}s`);
+      st.style.setProperty("--delay", `${rand(0, 5).toFixed(2)}s`);
+      ambient.appendChild(st);
     }
   }
 

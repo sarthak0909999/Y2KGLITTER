@@ -64,13 +64,15 @@ main      { position: relative; z-index: 1; }
   pointer-events: none; overflow: hidden;
   will-change: transform;
 }
-.ambient__dot {
+/* tiny 4-point asterisk sparkle, built from two gradient bars — no font dependency */
+.ambient__spark {
   position: absolute;
   left: var(--x); top: var(--y);
   width: var(--size); height: var(--size);
-  border-radius: 50%;
-  background: var(--dot-color);
-  box-shadow: 0 0 6px var(--dot-color), 0 0 14px var(--dot-color);
+  color: var(--spark-color);
+  background:
+    linear-gradient(currentColor, currentColor) center / var(--arm) 100% no-repeat,
+    linear-gradient(currentColor, currentColor) center / 100% var(--arm) no-repeat;
   opacity: 0;
   animation:
     dot-twinkle var(--twinkle-dur) ease-in-out infinite,
@@ -78,11 +80,21 @@ main      { position: relative; z-index: 1; }
   animation-delay: var(--delay), var(--delay);
   will-change: transform, opacity;
 }
-/* occasional glyph glint among the dots */
-.ambient__dot--glyph {
-  width: auto; height: auto; background: none; box-shadow: none;
-  color: var(--dot-color); font-size: var(--glyph-size, 9px); line-height: 1;
-  text-shadow: 0 0 6px currentColor, 0 0 14px currentColor;
+/* sparse floating sticker accents */
+.ambient__sticker {
+  position: absolute;
+  left: var(--x); top: var(--y);
+  font-size: var(--sticker-size, 16px);
+  line-height: 1;
+  opacity: var(--sticker-peak, .55);
+  animation: sticker-bob var(--sticker-dur, 9s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  filter: drop-shadow(0 2px 4px rgba(150, 90, 130, .18));
+  will-change: transform;
+}
+@keyframes sticker-bob {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50%      { transform: translateY(-14px) rotate(8deg); }
 }
 @keyframes dot-twinkle {
   0%, 100% { opacity: 0; transform: scale(.4); }
@@ -95,7 +107,8 @@ main      { position: relative; z-index: 1; }
   to   { translate: var(--drift-x) var(--drift-y); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ambient__dot { animation: none; opacity: calc(var(--peak) * .55); }
+  .ambient__spark { animation: none; opacity: calc(var(--peak) * .6); }
+  .ambient__sticker { animation: none; }
 }
 
 html { scroll-behavior: smooth; }
