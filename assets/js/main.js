@@ -204,7 +204,31 @@
     }
   }
 
-  /* ---------- ambient sparkle field: self-driving asterisks ---------- */
+  /* ---------- cute click burst on CTAs (hearts + sparkles) ---------- */
+  const burstBits = ["♥", "✦", "✧", "♡", "⋆"];
+  document.querySelectorAll("a[data-magnetic]").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      if (reduceMotion) return;
+      const colors = ["#f2a9c4", "#e8b84b"];
+      for (let i = 0; i < 6; i++) {
+        const b = document.createElement("span");
+        b.className = "burst-bit";
+        b.textContent = burstBits[Math.floor(Math.random() * burstBits.length)];
+        b.style.left = `${e.clientX}px`;
+        b.style.top = `${e.clientY}px`;
+        const ang = (Math.PI * 2 * i) / 6 + Math.random() * 0.8;
+        const dist = 34 + Math.random() * 26;
+        b.style.setProperty("--bx", `${(Math.cos(ang) * dist).toFixed(1)}px`);
+        b.style.setProperty("--by", `${(Math.sin(ang) * dist - 14).toFixed(1)}px`);
+        b.style.setProperty("--burst-color", colors[i % colors.length]);
+        b.style.animationDelay = `${(i * 20).toFixed(0)}ms`;
+        document.body.appendChild(b);
+        setTimeout(() => b.remove(), 900);
+      }
+    });
+  });
+
+/* ---------- ambient sparkle field: self-driven asterisks ---------- */
   const ambient = document.querySelector("[data-ambient]");
   if (ambient) {
     const rand = (min, max) => min + Math.random() * (max - min);

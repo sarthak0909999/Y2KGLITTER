@@ -652,6 +652,51 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .cursor { display: none; }
 }
 
+/* ---------- cute sticker accents ---------- */
+.sticker {
+  position: absolute;
+  filter: drop-shadow(0 3px 6px rgba(150, 90, 130, .22));
+  animation: bob 6s ease-in-out infinite;
+  pointer-events: none;
+  user-select: none;
+}
+.section-head--sticker { position: relative; }
+.sticker--disco {
+  top: -6px; right: 16%;
+  font-size: 26px;
+  animation-delay: .8s;
+}
+.sticker--heart {
+  top: 4px; right: 20%;
+  font-size: 24px; color: var(--star-pink);
+  animation-delay: 1.6s;
+}
+.wholesale__copy { position: relative; }
+.sticker--bow {
+  top: -34px; right: 8%;
+  font-size: 28px;
+}
+@media (prefers-reduced-motion: reduce) { .sticker { animation: none; } }
+@media (max-width: 760px) {
+  .sticker--disco { right: 6%; font-size: 22px; }
+  .sticker--heart { right: 8%; font-size: 20px; }
+  .sticker--bow { top: -26px; right: 2%; font-size: 24px; }
+}
+
+/* ---------- click burst (hearts + sparkles on dm buttons) ---------- */
+.burst-bit {
+  position: fixed; z-index: 298; pointer-events: none;
+  font-size: 12px; color: var(--burst-color, var(--star-gold));
+  text-shadow: 0 0 6px currentColor;
+  animation: burst-out .7s var(--ease-out) forwards;
+  will-change: transform, opacity;
+}
+@keyframes burst-out {
+  0%   { opacity: 1; transform: translate(0, 0) scale(.5) rotate(0deg); }
+  100% { opacity: 0; transform: translate(var(--bx), var(--by)) scale(1.25) rotate(90deg); }
+}
+@media (prefers-reduced-motion: reduce) { .burst-bit { display: none; } }
+
 /* ---------- responsive ---------- */
 @media (max-width: 1020px) {
   .hero { grid-template-columns: 1fr; min-height: 0; gap: var(--s-5); }
