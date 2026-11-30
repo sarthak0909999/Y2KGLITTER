@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" width="440" height="440" role="img" aria-label="Washed pastel pink bandana with paisley print">
+  <defs>
+    <pattern id="paisley" width="42" height="42" patternUnits="userSpaceOnUse">
+      <rect width="42" height="42" fill="none"/>
+      <path d="M12 30 q-6 -14 6 -20 q12 -6 16 4 q3 8 -5 11 q-6 2 -7 -5" fill="none" stroke="#d98ca8" stroke-width="2.6"/>
+      <circle cx="33" cy="10" r="3" fill="#e9b3c6"/>
+      <circle cx="7" cy="13" r="2.2" fill="#e9b3c6"/>
+      <path d="M30 34 q4 -6 8 -1" fill="none" stroke="#d98ca8" stroke-width="2" stroke-linecap="round"/>
+    </pattern>
+    <linearGradient id="pinkwash" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbe4ec"/>
+      <stop offset=".55" stop-color="#f5cfdd"/>
+      <stop offset="1" stop-color="#eeb8cd"/>
+    </linearGradient>
+  </defs>
+  <rect width="440" height="440" fill="#fffdfb"/>
+  <ellipse cx="220" cy="386" rx="120" ry="14" fill="#e7d9e2" opacity=".45"/>
+  <!-- folded bandana: diamond -->
+  <path d="M220 96 L338 238 L220 340 L102 238 Z" fill="url(#pinkwash)"/>
+  <path d="M220 96 L338 238 L220 340 L102 238 Z" fill="url(#paisley)" opacity=".85"/>
+  <path d="M220 96 L338 238 L220 340 L102 238 Z" fill="none" stroke="#dda9bf" stroke-width="3"/>
+  <!-- fold lines -->
+  <path d="M220 96 L220 340 M102 238 L338 238" stroke="#eec6d6" stroke-width="2.5" opacity=".8"/>
+  <!-- drape shadow -->
+  <path d="M102 238 Q160 268 220 340 Q160 300 102 238 Z" fill="#d98ca8" opacity=".28"/>
+  <!-- ring corner -->
+  <circle cx="220" cy="96" r="11" fill="none" stroke="#c98aa6" stroke-width="4"/>
+  <circle cx="220" cy="96" r="4" fill="#fffdfb"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" width="440" height="440" role="img" aria-label="Pink zebra-stripe bandana top with halter ties">
+  <defs>
+    <pattern id="zebra" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(10)">
+      <rect width="26" height="26" fill="#f2c9d6"/>
+      <path d="M0 6 q7 -8 14 0 t14 0" fill="none" stroke="#8f4a5e" stroke-width="5" stroke-linecap="round"/>
+      <path d="M0 20 q7 -8 14 0 t14 0" fill="none" stroke="#b5697f" stroke-width="4" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="zebmesh" width="11" height="11" patternUnits="userSpaceOnUse">
+      <circle cx="5.5" cy="5.5" r="2.6" fill="rgba(60,30,45,.2)"/>
+    </pattern>
+  </defs>
+  <rect width="440" height="440" fill="#fffdfb"/>
+  <ellipse cx="220" cy="392" rx="140" ry="16" fill="#e7d9e2" opacity=".5"/>
+  <path d="M196 92 Q186 120 178 150" fill="none" stroke="url(#zebra)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M244 92 Q254 120 262 150" fill="none" stroke="url(#zebra)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M178 150 L262 150 L292 268 Q220 300 148 268 Z" fill="url(#zebra)"/>
+  <path d="M178 150 L262 150 L292 268 Q220 300 148 268 Z" fill="url(#zebmesh)"/>
+  <path d="M178 150 L262 150 L292 268 Q220 300 148 268" fill="none" stroke="#8f4a5e" stroke-width="2.5" opacity=".55"/>
+  <path d="M186 146 q-10 -22 -6 -34 M254 146 q10 -22 6 -34" fill="none" stroke="#8f4a5e" stroke-width="4" stroke-linecap="round"/>
+  <path d="M148 268 Q220 300 292 268" fill="none" stroke="#5f3040" stroke-width="4"/>
+  <path d="M220 150 L220 285" stroke="rgba(255,255,255,.6)" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" width="440" height="440" role="img" aria-label="Leopard-print mesh bandana top with halter ties">
+  <defs>
+    <pattern id="leopard" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(6)">
+      <rect width="30" height="30" fill="#e8c4b0"/>
+      <g fill="#8a5a3b">
+        <ellipse cx="8" cy="8" rx="4.5" ry="3.4"/><ellipse cx="22" cy="18" rx="4" ry="3"/>
+        <ellipse cx="13" cy="25" rx="3.4" ry="2.6"/>
+      </g>
+      <g fill="#5f7a4a" opacity=".8">
+        <ellipse cx="24" cy="6" rx="2.8" ry="2.1"/><ellipse cx="5" cy="19" rx="2.4" ry="1.9"/>
+      </g>
+    </pattern>
+    <pattern id="leomesh" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="rgba(60,40,50,.14)"/>
+      <circle cx="5" cy="5" r="2.4" fill="rgba(255,255,255,.4)"/>
+    </pattern>
+    <linearGradient id="leosheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="440" height="440" fill="#fffdfb"/>
+  <ellipse cx="220" cy="392" rx="140" ry="16" fill="#e7d9e2" opacity=".5"/>
+  <!-- halter ties -->
+  <path d="M196 92 Q186 120 178 150" fill="none" stroke="url(#leopard)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M244 92 Q254 120 262 150" fill="none" stroke="url(#leopard)" stroke-width="11" stroke-linecap="round"/>
+  <!-- bandana top body -->
+  <path d="M178 150 L262 150 L292 268 Q220 300 148 268 Z" fill="url(#leopard)"/>
+  <path d="M178 150 L262 150 L292 268 Q220 300 148 268 Z" fill="url(#leomesh)"/>
+  <path d="M178 150 L262 150 L292 268 Q220 300 148 268 Z" fill="url(#leosheen)"/>
+  <path d="M178 150 L262 150 L292 268 Q220 300 148 268" fill="none" stroke="#7a4f36" stroke-width="2.5" opacity=".6"/>
+  <!-- tie tips at shoulder line -->
+  <path d="M186 146 q-10 -22 -6 -34 M254 146 q10 -22 6 -34" fill="none" stroke="#c96f8f" stroke-width="4" stroke-linecap="round"/>
+  <!-- hem stitch -->
+  <path d="M148 268 Q220 300 292 268" fill="none" stroke="#8a5a3b" stroke-width="4" stroke-dasharray="7 6"/>
+  <path d="M220 150 L220 285" stroke="rgba(255,255,255,.65)" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+</svg>

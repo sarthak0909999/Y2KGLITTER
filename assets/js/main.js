@@ -1,0 +1,254 @@
+/* y2k.glitter — interaction layer
+   scroll reveals · magnetic buttons · card tilt · rail drag · sparkle trail · notify form */
+(function () {
+  "use strict";
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  /* ---------- header scroll state (rAF-throttled) ---------- */
+  const header = document.querySelector("[data-header]");
+  if (header) {
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        header.classList.toggle("is-scrolled", window.scrollY > 8);
+        ticking = false;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* ---------- mobile nav drawer ---------- */
+  const navToggle = document.querySelector("[data-nav-toggle]");
+  const drawer = document.getElementById("nav-drawer");
+  if (navToggle && drawer) {
+    const setOpen = (open) => {
+      navToggle.setAttribute("aria-expanded", String(open));
+      drawer.hidden = !open;
+    };
+    navToggle.addEventListener("click", () => {
+      setOpen(navToggle.getAttribute("aria-expanded") !== "true");
+    });
+    drawer.addEventListener("click", (e) => {
+      if (e.target.closest("a")) setOpen(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setOpen(false);
+    });
+  }
+
+  /* ---------- scroll reveals ---------- */
+  const revealEls = document.querySelectorAll("[data-reveal]");
+  if (reduceMotion) {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
+  } else if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+    revealEls.forEach((el) => io.observe(el));
+
+    // Backstop: IO never fires for an element that was never intersecting and then
+    // got scrolled past (anchor jump, fast flick, deep-link). Show anything above view.
+    const pending = new Set(revealEls);
+    let raf = 0;
+    const sweep = () => {
+      raf = 0;
+      for (const el of pending) {
+        if (el.getBoundingClientRect().bottom < 0) {
+          el.classList.add("is-visible");
+          io.unobserve(el);
+          pending.delete(el);
+        }
+      }
+      if (pending.size === 0) window.removeEventListener("scroll", onScrollSweep);
+    };
+    const onScrollSweep = () => { if (!raf) raf = requestAnimationFrame(sweep); };
+    window.addEventListener("scroll", onScrollSweep, { passive: true });
+    // one sweep after load catches deep-linked anchors
+    requestAnimationFrame(sweep);
+  } else {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  /* ---------- card tilt (pointer-fine, motion allowed) ---------- */
+  const tilts = document.querySelectorAll("[data-tilt]");
+  if (finePointer && !reduceMotion) {
+    tilts.forEach((el) => {
+      let raf = 0;
+      const move = (e) => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          const r = el.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5;
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          el.style.transform = `perspective(700px) rotateX(${(-py * 7).toFixed(2)}deg) rotateY(${(px * 7).toFixed(2)}deg) translateY(-4px)`;
+          raf = 0;
+        });
+      };
+      const reset = () => {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+        el.style.transform = "";
+      };
+      el.addEventListener("pointermove", move);
+      el.addEventListener("pointerleave", reset);
+    });
+  }
+
+  /* ---------- magnetic buttons ---------- */
+  const magnetics = document.querySelectorAll("[data-magnetic]");
+  if (finePointer && !reduceMotion) {
+    magnetics.forEach((el) => {
+      const strength = 0.32;
+      let raf = 0;
+      const move = (e) => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          const r = el.getBoundingClientRect();
+          const x = (e.clientX - (r.left + r.width / 2)) * strength;
+          const y = (e.clientY - (r.top + r.height / 2)) * strength;
+          el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+          raf = 0;
+        });
+      };
+      const reset = () => {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+        el.style.transform = "";
+      };
+      el.addEventListener("pointermove", move);
+      el.addEventListener("pointerleave", reset);
+    });
+  }
+
+  /* ---------- the rail: drag, wheel, keyboard ---------- */
+  const viewport = document.querySelector("[data-rail-viewport]");
+  if (viewport) {
+    let down = false, startX = 0, startScroll = 0, moved = 0;
+
+    viewport.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "touch") return; // native touch scrolling
+      down = true; moved = 0;
+      startX = e.clientX; startScroll = viewport.scrollLeft;
+      viewport.classList.add("is-dragging");
+      viewport.setPointerCapture(e.pointerId);
+    });
+    viewport.addEventListener("pointermove", (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      moved = Math.max(moved, Math.abs(dx));
+      viewport.scrollLeft = startScroll - dx;
+    });
+    const endDrag = (e) => {
+      if (!down) return;
+      down = false;
+      viewport.classList.remove("is-dragging");
+      if (e && e.pointerId != null && viewport.hasPointerCapture(e.pointerId)) {
+        viewport.releasePointerCapture(e.pointerId);
+      }
+      // suppress the click that follows a real drag
+      if (moved > 6) {
+        const swallow = (ev) => { ev.preventDefault(); ev.stopPropagation(); };
+        viewport.addEventListener("click", swallow, { capture: true, once: true });
+      }
+    };
+    viewport.addEventListener("pointerup", endDrag);
+    viewport.addEventListener("pointercancel", endDrag);
+
+    // vertical wheel → horizontal rail
+    viewport.addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        const before = viewport.scrollLeft;
+        viewport.scrollLeft += e.deltaY;
+        // only hijack while the rail can still move that direction
+        if (viewport.scrollLeft !== before) e.preventDefault();
+      }
+    }, { passive: false });
+
+    viewport.addEventListener("keydown", (e) => {
+      const step = viewport.clientWidth * 0.8;
+      if (e.key === "ArrowRight") { viewport.scrollBy({ left: step, behavior: reduceMotion ? "auto" : "smooth" }); e.preventDefault(); }
+      if (e.key === "ArrowLeft")  { viewport.scrollBy({ left: -step, behavior: reduceMotion ? "auto" : "smooth" }); e.preventDefault(); }
+    });
+  }
+
+  /* ---------- hero sparkle field ---------- */
+  const field = document.querySelector("[data-sparkle-field]");
+  if (field && !reduceMotion) {
+    const glyphs = ["✦", "✧", "⋆", "✶"];
+    for (let i = 0; i < 14; i++) {
+      const s = document.createElement("span");
+      s.className = "hero__sparkle";
+      s.textContent = glyphs[i % glyphs.length];
+      s.style.left = `${Math.random() * 94 + 2}%`;
+      s.style.top = `${Math.random() * 88 + 4}%`;
+      s.style.animationDelay = `${(Math.random() * 3.2).toFixed(2)}s`;
+      s.style.fontSize = `${9 + Math.round(Math.random() * 12)}px`;
+      field.appendChild(s);
+    }
+  }
+
+  /* ---------- sparkle cursor ---------- */
+  const cursor = document.querySelector("[data-cursor]");
+  if (cursor && finePointer && !reduceMotion) {
+    let x = innerWidth / 2, y = innerHeight / 2, raf = 0;
+    let lastTrail = 0;
+    const place = () => {
+      cursor.style.transform = `translate(${x}px, ${y}px)`;
+      raf = 0;
+    };
+    window.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      x = e.clientX; y = e.clientY;
+      cursor.classList.add("is-active");
+      if (!raf) raf = requestAnimationFrame(place);
+      const hot = e.target.closest("a, button, [data-tilt], input");
+      cursor.classList.toggle("is-hot", Boolean(hot));
+      // trail dot every ~60ms while moving
+      const now = e.timeStamp;
+      if (now - lastTrail > 60) {
+        lastTrail = now;
+        const dot = document.createElement("span");
+        dot.className = "sparkle-dot";
+        dot.textContent = Math.random() > 0.5 ? "✦" : "✧";
+        dot.style.left = `${x + (Math.random() * 14 - 7)}px`;
+        dot.style.top = `${y + (Math.random() * 14 - 7)}px`;
+        document.body.appendChild(dot);
+        setTimeout(() => dot.remove(), 720);
+      }
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => cursor.classList.remove("is-active"));
+  }
+
+  /* ---------- notify form ---------- */
+  const form = document.querySelector("[data-notify]");
+  const status = document.querySelector("[data-notify-status]");
+  if (form && status) {
+    const input = form.querySelector('input[type="email"]');
+    const say = (msg, kind) => {
+      status.textContent = msg;
+      status.className = `notify__status notify__status--${kind}`;
+    };
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const value = (input.value || "").trim();
+      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+      if (!ok) {
+        say("that email looks a little off — try again? ✦", "err");
+        input.focus();
+        return;
+      }
+      say(`you're on the list — new finds will ping you first ༘⋆`, "ok");
+      form.reset();
+    });
+  }
+})();

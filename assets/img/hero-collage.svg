@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="Flat-lay collage of Y2K vintage pieces, bandanas and charms on a blush background">
+  <defs>
+    <linearGradient id="collbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdf0f5"/>
+      <stop offset="1" stop-color="#f6d9e7"/>
+    </linearGradient>
+    <pattern id="snake3" width="26" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+      <path d="M6 2 q10 4 0 10 q-10 -6 0 -10" fill="#b08968"/>
+      <path d="M20 12 q10 4 0 10 q-10 -6 0 -10" fill="#9c6f4e"/>
+    </pattern>
+    <pattern id="leop3" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(6)">
+      <rect width="30" height="30" fill="#e8c4b0"/>
+      <ellipse cx="8" cy="8" rx="4.5" ry="3.4" fill="#8a5a3b"/>
+      <ellipse cx="22" cy="18" rx="4" ry="3" fill="#8a5a3b"/>
+    </pattern>
+    <pattern id="zeb3" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(10)">
+      <rect width="26" height="26" fill="#f2c9d6"/>
+      <path d="M0 6 q7 -8 14 0 t14 0" fill="none" stroke="#8f4a5e" stroke-width="5" stroke-linecap="round"/>
+    </pattern>
+    <linearGradient id="denim3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a8c4de"/><stop offset="1" stop-color="#7d9dc4"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#collbg)"/>
+  <!-- denim skirt left -->
+  <g transform="translate(30 130) scale(.66)">
+    <path d="M140 130 L300 130 L322 320 Q220 344 118 320 Z" fill="url(#denim3)"/>
+    <path d="M140 130 L300 130 L302 152 L138 152 Z" fill="#6f92b8"/>
+    <path d="M118 320 Q220 344 322 320" fill="none" stroke="#eef3f9" stroke-width="3" stroke-dasharray="8 7"/>
+  </g>
+  <!-- corset center -->
+  <g transform="translate(270 60) scale(.62)">
+    <path d="M220 84 L188 150 M220 84 L252 150" fill="none" stroke="url(#snake3)" stroke-width="13" stroke-linecap="round"/>
+    <path d="M150 150 L290 150 Q300 210 292 250 Q284 300 268 322 Q246 342 220 340 Q194 342 172 322 Q156 300 148 250 Q140 210 150 150 Z" fill="url(#snake3)"/>
+    <path d="M160 218 L280 218 Q276 280 252 316 Q220 336 188 316 Q164 280 160 218 Z" fill="rgba(30,20,28,.4)"/>
+    <path d="M150 150 Q220 168 290 150" fill="none" stroke="#5a3a4e" stroke-width="5"/>
+  </g>
+  <!-- bandana right -->
+  <g transform="translate(510 60) rotate(10) scale(.55)">
+    <path d="M200 20 L380 200 L200 380 L20 200 Z" fill="#f2c9d6"/>
+    <path d="M200 20 L380 200 L200 380 L20 200 Z" fill="none" stroke="#dda9bf" stroke-width="6"/>
+    <circle cx="200" cy="20" r="12" fill="none" stroke="#c98aa6" stroke-width="5"/>
+  </g>
+  <!-- leopard top lower right -->
+  <g transform="translate(430 250) scale(.6)">
+    <path d="M178 150 L262 150 L292 268 Q220 300 148 268 Z" fill="url(#leop3)"/>
+    <path d="M196 92 Q186 120 178 150 M244 92 Q254 120 262 150" fill="none" stroke="url(#leop3)" stroke-width="11" stroke-linecap="round"/>
+  </g>
+  <!-- zebra bandana lower left -->
+  <g transform="translate(120 330) rotate(-12) scale(.5)">
+    <path d="M200 20 L380 200 L200 380 L20 200 Z" fill="url(#zeb3)"/>
+  </g>
+  <!-- charms + sparkles -->
+  <g fill="#e8b84b">
+    <path d="M210 130 l7 17 19 2 -14 12 4 18 -16 -10 -16 10 4 -18 -14 -12 19 -2 Z"/>
+    <path d="M560 380 l7 17 19 2 -14 12 4 18 -16 -10 -16 10 4 -18 -14 -12 19 -2 Z" opacity=".85"/>
+    <path d="M90 40 l6 14 16 2 -12 10 3 15 -13 -8 -13 8 3 -15 -12 -10 16 -2 Z" opacity=".7"/>
+  </g>
+  <circle cx="600" cy="120" r="5" fill="#fff" opacity=".8"/>
+  <circle cx="60" cy="270" r="4" fill="#fff" opacity=".8"/>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" width="640" height="800" role="img" aria-label="Styled flat-lay: leopard bandana top layered with a pink bandana on a lilac dream backdrop">
+  <defs>
+    <linearGradient id="dream2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#efe6f8"/>
+      <stop offset=".6" stop-color="#e3d3f2"/>
+      <stop offset="1" stop-color="#d6c2ec"/>
+    </linearGradient>
+    <pattern id="leop2" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(6)">
+      <rect width="30" height="30" fill="#e8c4b0"/>
+      <ellipse cx="8" cy="8" rx="4.5" ry="3.4" fill="#8a5a3b"/>
+      <ellipse cx="22" cy="18" rx="4" ry="3" fill="#8a5a3b"/>
+      <ellipse cx="24" cy="6" rx="2.8" ry="2.1" fill="#5f7a4a"/>
+    </pattern>
+    <radialGradient id="bokeh2" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="800" fill="url(#dream2)"/>
+  <circle cx="520" cy="140" r="100" fill="url(#bokeh2)" opacity=".5"/>
+  <circle cx="100" cy="240" r="80" fill="url(#bokeh2)" opacity=".45"/>
+  <circle cx="90" cy="640" r="100" fill="url(#bokeh2)" opacity=".4"/>
+  <circle cx="540" cy="660" r="90" fill="url(#bokeh2)" opacity=".5"/>
+  <ellipse cx="320" cy="700" rx="250" ry="40" fill="#a98ec4" opacity=".35"/>
+  <!-- leopard bandana top styled -->
+  <g transform="translate(130 190) scale(1.5)">
+    <path d="M196 92 Q186 120 178 150" fill="none" stroke="url(#leop2)" stroke-width="11" stroke-linecap="round"/>
+    <path d="M244 92 Q254 120 262 150" fill="none" stroke="url(#leop2)" stroke-width="11" stroke-linecap="round"/>
+    <path d="M178 150 L262 150 L292 268 Q220 300 148 268 Z" fill="url(#leop2)"/>
+    <path d="M148 268 Q220 300 292 268" fill="none" stroke="#8a5a3b" stroke-width="4" stroke-dasharray="7 6"/>
+  </g>
+  <!-- layered pink bandana below -->
+  <g transform="translate(60 480) scale(1.1)">
+    <path d="M200 20 L380 200 L200 380 L20 200 Z" fill="#f2c9d6" opacity=".95"/>
+    <path d="M200 20 L380 200 L200 380 L20 200 Z" fill="none" stroke="#dda9bf" stroke-width="5"/>
+    <path d="M200 20 L200 380" stroke="#eec6d6" stroke-width="4"/>
+    <circle cx="200" cy="20" r="12" fill="none" stroke="#c98aa6" stroke-width="5"/>
+  </g>
+  <g fill="#e8b84b">
+    <path d="M150 640 l7 18 20 2 -15 12 4 19 -16 -10 -16 10 4 -19 -15 -12 20 -2 Z" opacity=".9"/>
+    <path d="M560 330 l6 15 17 2 -13 10 4 16 -14 -9 -14 9 4 -16 -13 -10 17 -2 Z" opacity=".8"/>
+  </g>
+</svg>
