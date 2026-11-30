@@ -204,7 +204,34 @@
     }
   }
 
-  /* ---------- sparkle cursor ---------- */
+  /* ---------- ambient sparkle field: self-driving dots ---------- */
+  const ambient = document.querySelector("[data-ambient]");
+  if (ambient) {
+    const colors = ["#f2a9c4", "#e8b84b"];
+    const rand = (min, max) => min + Math.random() * (max - min);
+    const DOTS = 26; // light on purpose — background texture, not a light show
+    const glyphIdx = new Set([3, 8, 14, 20]); // a few glyph glints among the dots
+    for (let i = 0; i < DOTS; i++) {
+      const d = document.createElement("span");
+      const isGlyph = glyphIdx.has(i);
+      d.className = "ambient__dot" + (isGlyph ? " ambient__dot--glyph" : "");
+      if (isGlyph) d.textContent = Math.random() > 0.5 ? "✦" : "✧";
+      d.style.setProperty("--x", `${rand(0, 100).toFixed(2)}%`);
+      d.style.setProperty("--y", `${rand(0, 100).toFixed(2)}%`);
+      d.style.setProperty("--dot-color", colors[i % colors.length]);
+      d.style.setProperty("--peak", rand(0.22, 0.45).toFixed(2));
+      d.style.setProperty("--twinkle-dur", `${rand(3.5, 7).toFixed(2)}s`);
+      d.style.setProperty("--float-dur", `${rand(9, 18).toFixed(2)}s`);
+      d.style.setProperty("--delay", `${rand(0, 6).toFixed(2)}s`);
+      d.style.setProperty("--drift-x", `${rand(-26, 26).toFixed(1)}px`);
+      d.style.setProperty("--drift-y", `${rand(-34, -10).toFixed(1)}px`);
+      if (isGlyph) d.style.setProperty("--glyph-size", `${rand(8, 13).toFixed(1)}px`);
+      else d.style.setProperty("--size", `${rand(3, 6.5).toFixed(1)}px`);
+      ambient.appendChild(d);
+    }
+  }
+
+  /* ---------- sparkle cursor: subtle extras only (desktop) ---------- */
   const cursor = document.querySelector("[data-cursor]");
   if (cursor && finePointer && !reduceMotion) {
     let x = innerWidth / 2, y = innerHeight / 2, raf = 0;
@@ -220,9 +247,9 @@
       if (!raf) raf = requestAnimationFrame(place);
       const hot = e.target.closest("a, button, [data-tilt], input");
       cursor.classList.toggle("is-hot", Boolean(hot));
-      // trail dot every ~60ms while moving
+      // soft trail dot every ~90ms — garnish, never the main effect
       const now = e.timeStamp;
-      if (now - lastTrail > 60) {
+      if (now - lastTrail > 90) {
         lastTrail = now;
         const dot = document.createElement("span");
         dot.className = "sparkle-dot";
@@ -234,6 +261,28 @@
       }
     }, { passive: true });
     document.addEventListener("pointerleave", () => cursor.classList.remove("is-active"));
+
+    /* desktop-only: cursor nudges the whole field a few px (parallax garnish) */
+    if (ambient) {
+      let tx = 0, ty = 0, cx = 0, cy = 0, praf = 0;
+      const loop = () => {
+        cx += (tx - cx) * 0.06;
+        cy += (ty - cy) * 0.06;
+        ambient.style.transform = `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0)`;
+        if (Math.abs(tx - cx) > 0.05 || Math.abs(ty - cy) > 0.05) {
+          praf = requestAnimationFrame(loop);
+        } else {
+          praf = 0;
+        }
+      };
+      const kick = () => { if (!praf) praf = requestAnimationFrame(loop); };
+      window.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        tx = (e.clientX / innerWidth - 0.5) * -18;   // ±9px, gentle
+        ty = (e.clientY / innerHeight - 0.5) * -18;
+        kick();
+      }, { passive: true });
+    }
   }
 
   /* ---------- notify form ---------- */
