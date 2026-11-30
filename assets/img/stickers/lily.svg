@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" width="220" height="200" role="img" aria-label="Deep magenta lily">
+  <defs>
+    <linearGradient id="lilyP" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9295f"/>
+      <stop offset="1" stop-color="#7c0f34"/>
+    </linearGradient>
+    <linearGradient id="lilyP2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e0457a"/>
+      <stop offset="1" stop-color="#a3164a"/>
+    </linearGradient>
+  </defs>
+  <!-- back petals -->
+  <path d="M110 108 C70 100 44 62 48 26 C82 34 102 62 110 96 Z" fill="url(#lilyP)"/>
+  <path d="M110 108 C150 100 176 62 172 26 C138 34 118 62 110 96 Z" fill="url(#lilyP)"/>
+  <!-- side petals -->
+  <path d="M110 110 C62 112 26 88 18 50 C58 48 92 70 110 100 Z" fill="url(#lilyP2)"/>
+  <path d="M110 110 C158 112 194 88 202 50 C162 48 128 70 110 100 Z" fill="url(#lilyP2)"/>
+  <!-- front petals -->
+  <path d="M110 112 C84 96 74 56 84 20 C102 40 112 72 110 104 Z" fill="#e8568a"/>
+  <path d="M110 112 C136 96 146 56 136 20 C118 40 108 72 110 104 Z" fill="#e8568a"/>
+  <!-- center -->
+  <path d="M110 112 C98 88 98 52 110 26 C122 52 122 88 110 112 Z" fill="#f06aa4"/>
+  <!-- stamens -->
+  <path d="M110 96 L104 60 M110 96 L110 54 M110 96 L116 60" stroke="#8a2456" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="104" cy="58" r="4" fill="#d9af4e"/><circle cx="110" cy="52" r="4" fill="#d9af4e"/><circle cx="116" cy="58" r="4" fill="#d9af4e"/>
+  <!-- petal veining -->
+  <path d="M84 24 C90 50 98 76 110 100 M136 24 C130 50 122 76 110 100" fill="none" stroke="#7c0f34" stroke-width="2" opacity=".5"/>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" width="240" height="180" role="img" aria-label="Glossy lips with gold grill">
+  <defs>
+    <linearGradient id="lipG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8f0f2e"/>
+      <stop offset=".5" stop-color="#c01438"/>
+      <stop offset="1" stop-color="#6d0a20"/>
+    </linearGradient>
+    <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6e2a8"/>
+      <stop offset=".5" stop-color="#d9af4e"/>
+      <stop offset="1" stop-color="#a67c22"/>
+    </linearGradient>
+    <radialGradient id="lipShine" cx=".38" cy=".3" r=".5">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- upper lip -->
+  <path d="M120 60 C104 34 66 30 44 52 C30 66 22 84 18 104 C40 96 56 88 72 82 C88 76 104 74 120 74 C136 74 152 76 168 82 C184 88 200 96 222 104 C218 84 210 66 196 52 C174 30 136 34 120 60 Z" fill="url(#lipG)"/>
+  <!-- lower lip -->
+  <path d="M18 104 C36 128 68 160 120 160 C172 160 204 128 222 104 C200 118 160 126 120 126 C80 126 40 118 18 104 Z" fill="url(#lipG)"/>
+  <!-- gloss -->
+  <path d="M18 104 C36 128 68 160 120 160 C172 160 204 128 222 104 C200 118 160 126 120 126 C80 126 40 118 18 104 Z" fill="url(#lipShine)"/>
+  <ellipse cx="96" cy="140" rx="18" ry="7" fill="#fff" opacity=".35"/>
+  <!-- teeth -->
+  <path d="M52 96 C80 88 160 88 188 96 C184 116 156 122 120 122 C84 122 56 116 52 96 Z" fill="#f2ede2"/>
+  <path d="M120 88 L120 122 M86 89 L86 121 M154 89 L154 121" stroke="#d8cfbe" stroke-width="2"/>
+  <!-- gold grill bars -->
+  <rect x="66" y="99" width="44" height="12" rx="6" fill="url(#goldG)"/>
+  <rect x="130" y="99" width="44" height="12" rx="6" fill="url(#goldG)"/>
+  <circle cx="72" cy="105" r="1.6" fill="#fff"/><circle cx="104" cy="105" r="1.6" fill="#fff"/>
+  <circle cx="136" cy="105" r="1.6" fill="#fff"/><circle cx="168" cy="105" r="1.6" fill="#fff"/>
+  <!-- lip line -->
+  <path d="M18 104 C60 112 180 112 222 104" fill="none" stroke="#4d0517" stroke-width="2.5"/>
+</svg>

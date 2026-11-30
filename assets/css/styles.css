@@ -537,7 +537,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .wholesale__copy .section-head__kicker,
 .wholesale__copy .section-head__note { text-align: left; margin-inline: 0; }
 .wholesale__copy .section-head__note { margin-bottom: var(--s-3); }
-.tiers { display: grid; gap: var(--s-3); }
+.tiers { display: grid; gap: var(--s-3); position: relative; }
 .tier {
   position: relative;
   background: var(--white); border-radius: var(--r-lg);
@@ -674,8 +674,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   animation-delay: 1.2s;
 }
 .sticker--heart {
-  top: 0; right: 16%;
-  width: 78px;
+  top: -46px; right: 2%;
+  width: 66px;
   animation-delay: 1.6s;
 }
 .wholesale__copy { position: relative; }
@@ -703,6 +703,50 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .hero__sticker--star { width: 76px; }
   .hero__sticker--lotus { width: 92px; }
   .site-footer__wing { width: 96px; right: 4%; }
+}
+
+/* ---------- y2k sticker placements ---------- */
+.section-head--stars { position: relative; }
+.sticker--star-leo { width: 92px; top: -34px; left: 12%; animation-delay: .4s; }
+.sticker--star-zeb { width: 76px; top: -6px; right: 13%; animation-delay: 2s; }
+.sticker--cross { width: 96px; top: -54px; right: 3%; rotate: -6deg; animation: none; }
+.sticker--mess { width: 148px; top: 26px; left: 4%; rotate: -4deg; animation-delay: 1s; }
+.sticker--clapper { width: 148px; top: -50px; left: 11%; rotate: -5deg; animation-delay: .6s; }
+.sticker--tulips { width: 84px; top: -62px; left: 2%; animation-delay: 1.4s; }
+.sticker--lips { width: 88px; top: 6px; left: -14px; rotate: 7deg; animation-delay: .8s; }
+.sticker--cam { width: 124px; top: -54px; right: 7%; rotate: 4deg; animation-delay: 1.2s; }
+.site-footer__lily {
+  position: absolute; left: 8%; top: 2px;
+  width: 116px; opacity: .95;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, .35));
+  animation: bob 8s ease-in-out infinite;
+}
+/* watermark behind the note cards */
+.notes { position: relative; }
+.notes__watermark {
+  position: absolute; top: -34px; right: 6%;
+  width: 210px; z-index: -1; opacity: .16;
+  pointer-events: none;
+}
+/* pushpin holding the first itgirl polaroid to the wall */
+.polaroid { position: relative; }
+.polaroid__pin {
+  position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+  width: 46px; z-index: 2;
+  filter: drop-shadow(0 4px 6px rgba(90, 40, 70, .3));
+}
+@media (max-width: 760px) {
+  .sticker--star-leo { width: 62px; top: -24px; left: 4%; }
+  .sticker--star-zeb { width: 52px; right: 4%; }
+  .sticker--cross { width: 74px; top: -36px; right: 2%; }
+  .sticker--mess { width: 104px; top: 18px; left: 0; }
+  .sticker--clapper { width: 104px; top: -36px; left: 3%; }
+  .sticker--tulips { width: 64px; top: -48px; left: 2%; }
+  .sticker--lips { width: 68px; left: -6px; top: 4px; }
+  .sticker--cam { width: 88px; top: -40px; right: 2%; }
+  .site-footer__lily { width: 76px; left: 3%; }
+  .notes__watermark { width: 130px; right: 2%; top: -20px; }
+  .polaroid__pin { width: 34px; top: -14px; }
 }
 
 /* ---------- click burst (hearts + sparkles on dm buttons) ---------- */

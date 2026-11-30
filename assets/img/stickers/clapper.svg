@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200" width="260" height="200" role="img" aria-label="Main character clapperboard sticker">
+  <defs>
+    <filter id="clapGrain" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .12 0"/>
+      <feComposite in2="SourceGraphic" operator="in" result="g"/>
+      <feBlend in="SourceGraphic" in2="g" mode="multiply"/>
+    </filter>
+  </defs>
+  <g filter="url(#clapGrain)">
+    <!-- clapper top stick with stripes -->
+    <g transform="rotate(-14 130 36)">
+      <rect x="34" y="22" width="192" height="26" rx="4" fill="#f4efe8"/>
+      <g fill="#1c1420">
+        <path d="M40 22 l18 26 h-10 l-18 -26 Z"/><path d="M78 22 l18 26 h-10 l-18 -26 Z"/><path d="M116 22 l18 26 h-10 l-18 -26 Z"/><path d="M154 22 l18 26 h-10 l-18 -26 Z"/><path d="M192 22 l18 26 h-10 l-18 -26 Z"/>
+      </g>
+    </g>
+    <!-- board -->
+    <rect x="24" y="48" width="212" height="132" rx="12" fill="#f4b8cd"/>
+    <rect x="24" y="48" width="212" height="132" rx="12" fill="none" stroke="#fff" stroke-width="5"/>
+    <text x="130" y="104" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="15" fill="#8a2456" letter-spacing="3">STUDIO</text>
+    <text x="130" y="146" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="34" fill="#5c0e28" letter-spacing="1">MAIN</text>
+    <text x="130" y="172" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="24" fill="#5c0e28">CHARACTER</text>
+    <path d="M40 156 L220 156 M40 158 L40 172 M106 158 L106 172 M172 158 L172 172" stroke="#8a2456" stroke-width="1.6"/>
+    <text x="44" y="152" font-family="Georgia, serif" font-size="9" fill="#8a2456">ROLL</text>
+    <text x="110" y="152" font-family="Georgia, serif" font-size="9" fill="#8a2456">SCENE</text>
+    <text x="176" y="152" font-family="Georgia, serif" font-size="9" fill="#8a2456">TAKE</text>
+  </g>
+</svg>

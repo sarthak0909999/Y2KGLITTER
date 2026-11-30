@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Leopard-print star with pink border">
+  <defs>
+    <pattern id="leoStar" width="20" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(12)">
+      <rect width="20" height="16" fill="#c9a06a"/>
+      <ellipse cx="5" cy="4" rx="3" ry="2.2" fill="#5f3d22"/>
+      <ellipse cx="14" cy="11" rx="2.6" ry="2" fill="#5f3d22"/>
+      <ellipse cx="12" cy="3" rx="1.8" ry="1.4" fill="#8a5f34"/>
+    </pattern>
+  </defs>
+  <path d="M100 6 L124 62 L180 44 L146 92 L194 100 L146 108 L180 156 L124 138 L100 194 L76 138 L20 156 L54 108 L6 100 L54 92 L20 44 L76 62 Z" fill="url(#leoStar)" stroke="#f06aa4" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M100 6 L124 62 L180 44 L146 92 L194 100 L146 108 L180 156 L124 138 L100 194 L76 138 L20 156 L54 108 L6 100 L54 92 L20 44 L76 62 Z" fill="none" stroke="#ffd7ea" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="100" cy="100" r="4" fill="#ffd7ea"/>
+</svg>

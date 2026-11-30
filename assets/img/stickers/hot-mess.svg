@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 140" width="280" height="140" role="img" aria-label="Hot Mess retro flame sticker">
+  <defs>
+    <linearGradient id="flameG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffc2da"/>
+      <stop offset="1" stop-color="#f4a8c4"/>
+    </linearGradient>
+  </defs>
+  <!-- flame banner -->
+  <path d="M28 44 C20 66 14 88 16 102 C18 118 36 128 58 126 C86 122 116 112 150 104 C186 96 224 92 254 94 C266 95 268 78 258 68 C246 56 224 50 200 48 C240 40 258 26 252 18 C244 8 216 12 196 22 C228 8 236 -2 226 -4 C210 -6 178 8 152 20 C122 34 88 40 58 38 C42 36 32 36 28 44 Z" fill="url(#flameG)" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+  <text x="142" y="82" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-style="italic" font-size="40" fill="#7c0f34" transform="rotate(-6 142 82)">Hot Mess.</text>
+</svg>

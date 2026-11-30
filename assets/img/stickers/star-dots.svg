@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="Magenta dot-matrix star">
+  <defs>
+    <radialGradient id="dotFade" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#d63b80" stop-opacity=".95"/>
+      <stop offset=".7" stop-color="#d63b80" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#d63b80" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="starMask">
+      <path d="M150 12 L184 102 L278 60 L222 138 L288 150 L222 162 L278 240 L184 198 L150 288 L116 198 L22 240 L78 162 L12 150 L78 138 L22 60 L116 102 Z" fill="#fff"/>
+    </mask>
+  </defs>
+  <g mask="url(#starMask)">
+    <rect width="300" height="300" fill="url(#dotFade)"/>
+    <g fill="#e0458a">
+      <!-- dot matrix: denser toward the core -->
+      <circle cx="150" cy="150" r="4"/><circle cx="138" cy="150" r="3.4"/><circle cx="162" cy="150" r="3.4"/><circle cx="150" cy="138" r="3.4"/><circle cx="150" cy="162" r="3.4"/>
+      <circle cx="126" cy="126" r="3"/><circle cx="174" cy="126" r="3"/><circle cx="126" cy="174" r="3"/><circle cx="174" cy="174" r="3"/>
+      <circle cx="150" cy="112" r="3.2"/><circle cx="150" cy="188" r="3.2"/><circle cx="112" cy="150" r="3.2"/><circle cx="188" cy="150" r="3.2"/>
+      <circle cx="100" cy="150" r="2.8"/><circle cx="200" cy="150" r="2.8"/><circle cx="150" cy="100" r="2.8"/><circle cx="150" cy="200" r="2.8"/>
+      <circle cx="86" cy="150" r="2.4"/><circle cx="214" cy="150" r="2.4"/><circle cx="150" cy="86" r="2.4"/><circle cx="150" cy="214" r="2.4"/>
+      <circle cx="72" cy="150" r="2"/><circle cx="228" cy="150" r="2"/><circle cx="150" cy="72" r="2"/><circle cx="150" cy="228" r="2"/>
+      <circle cx="60" cy="150" r="1.6"/><circle cx="240" cy="150" r="1.6"/><circle cx="150" cy="60" r="1.6"/><circle cx="150" cy="240" r="1.6"/>
+      <circle cx="50" cy="150" r="1.2"/><circle cx="250" cy="150" r="1.2"/><circle cx="150" cy="50" r="1.2"/><circle cx="150" cy="250" r="1.2"/>
+      <circle cx="120" cy="140" r="2.4"/><circle cx="180" cy="140" r="2.4"/><circle cx="120" cy="160" r="2.4"/><circle cx="180" cy="160" r="2.4"/>
+      <circle cx="134" cy="122" r="2"/><circle cx="166" cy="122" r="2"/><circle cx="134" cy="178" r="2"/><circle cx="166" cy="178" r="2"/>
+      <circle cx="100" cy="128" r="2.2"/><circle cx="200" cy="128" r="2.2"/><circle cx="100" cy="172" r="2.2"/><circle cx="200" cy="172" r="2.2"/>
+      <circle cx="128" cy="100" r="2.2"/><circle cx="172" cy="100" r="2.2"/><circle cx="128" cy="200" r="2.2"/><circle cx="172" cy="200" r="2.2"/>
+    </g>
+  </g>
+</svg>

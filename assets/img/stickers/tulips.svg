@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 240" width="220" height="240" role="img" aria-label="Pink tulip bouquet sticker">
+  <defs>
+    <linearGradient id="tulipP" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb7d2"/>
+      <stop offset="1" stop-color="#e8568a"/>
+    </linearGradient>
+    <linearGradient id="wrapG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0e3cd"/>
+      <stop offset="1" stop-color="#d8c4a4"/>
+    </linearGradient>
+  </defs>
+  <!-- stems -->
+  <path d="M110 120 C108 160 106 190 110 218 M110 122 C96 156 86 186 82 214 M110 124 C124 156 134 186 138 214 M110 120 C104 150 96 170 78 196 M110 122 C118 152 128 172 146 196" fill="none" stroke="#7a9a5a" stroke-width="4" stroke-linecap="round"/>
+  <!-- blooms -->
+  <g>
+    <path d="M110 30 C96 44 94 74 110 96 C126 74 124 44 110 30 Z" fill="url(#tulipP)"/>
+    <path d="M66 56 C52 70 50 100 66 122 C82 100 80 70 66 56 Z" fill="url(#tulipP)"/>
+    <path d="M154 56 C140 70 138 100 154 122 C170 100 168 70 154 56 Z" fill="url(#tulipP)"/>
+    <path d="M88 18 C74 32 72 62 88 84 C104 62 102 32 88 18 Z" fill="#ffc2da"/>
+    <path d="M132 18 C118 32 116 62 132 84 C148 62 146 32 132 18 Z" fill="#ffc2da"/>
+    <path d="M110 66 C98 80 96 108 110 128 C124 108 122 80 110 66 Z" fill="#ffd7ea"/>
+  </g>
+  <!-- wrap -->
+  <path d="M110 128 L152 150 L140 218 L80 218 L68 150 Z" fill="url(#wrapG)"/>
+  <path d="M110 128 L152 150 L140 218 M110 128 L68 150 L80 218" fill="none" stroke="#c4ad8a" stroke-width="2"/>
+  <path d="M68 150 C90 162 130 162 152 150" fill="none" stroke="#b89c74" stroke-width="3"/>
+  <!-- ribbon bow -->
+  <path d="M110 158 C98 148 82 150 84 162 C86 174 102 172 110 164 C118 172 134 174 136 162 C138 150 122 148 110 158 Z" fill="#e8a8bf"/>
+  <circle cx="110" cy="160" r="4" fill="#d98ca8"/>
+</svg>

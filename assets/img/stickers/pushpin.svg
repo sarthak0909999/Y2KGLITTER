@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="Red pushpin">
+  <defs>
+    <radialGradient id="pinHead" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#ff8f7a"/>
+      <stop offset=".4" stop-color="#d92c3f"/>
+      <stop offset="1" stop-color="#8f0f20"/>
+    </radialGradient>
+    <linearGradient id="pinBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e8495c"/>
+      <stop offset=".5" stop-color="#c1162c"/>
+      <stop offset="1" stop-color="#8f0f20"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="80" cy="152" rx="10" ry="3" fill="#000" opacity=".15"/>
+  <!-- needle -->
+  <path d="M80 128 L77 152 L83 152 Z" fill="#b9bec7"/>
+  <!-- pin body -->
+  <rect x="68" y="86" width="24" height="46" rx="6" fill="url(#pinBody)"/>
+  <!-- head -->
+  <ellipse cx="80" cy="86" rx="46" ry="14" fill="url(#pinHead)"/>
+  <ellipse cx="66" cy="82" rx="14" ry="4" fill="#fff" opacity=".4"/>
+  <!-- top cap -->
+  <ellipse cx="80" cy="70" rx="22" ry="12" fill="url(#pinHead)"/>
+  <ellipse cx="72" cy="66" rx="7" ry="3" fill="#fff" opacity=".5"/>
+</svg>
