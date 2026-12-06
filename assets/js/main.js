@@ -179,7 +179,34 @@
       if (e.key === "ArrowRight") { viewport.scrollBy({ left: step, behavior: reduceMotion ? "auto" : "smooth" }); e.preventDefault(); }
       if (e.key === "ArrowLeft")  { viewport.scrollBy({ left: -step, behavior: reduceMotion ? "auto" : "smooth" }); e.preventDefault(); }
     });
+
+    /* ---------- rail progress: transform-only, rAF-throttled ---------- */
+    const progress = document.querySelector("[data-rail-progress]");
+    const fill = document.querySelector("[data-rail-fill]");
+    if (progress && fill) {
+      let praf = 0;
+      const paint = () => {
+        praf = 0;
+        const max = viewport.scrollWidth - viewport.clientWidth;
+        const pct = max > 0 ? Math.min(1, Math.max(0, viewport.scrollLeft / max)) : 0;
+        fill.style.transform = `scaleX(${pct.toFixed(4)})`;
+        progress.setAttribute("aria-valuenow", String(Math.round(pct * 100)));
+      };
+      viewport.addEventListener("scroll", () => { if (!praf) praf = requestAnimationFrame(paint); }, { passive: true });
+      window.addEventListener("resize", () => { if (!praf) praf = requestAnimationFrame(paint); }, { passive: true });
+      requestAnimationFrame(paint);
+    }
   }
+
+  /* ---------- dm prefill: each card's link names its piece ---------- */
+  document.querySelectorAll(".card__dm").forEach((link) => {
+    const card = link.closest(".card");
+    const name = card && card.querySelector(".card__name");
+    if (!name) return;
+    const msg = `hi y2k.glitter! i'd like to reserve the ${name.textContent.trim()} — is it still available? ✦`;
+    link.href = `${link.href.split("?")[0]}?text=${encodeURIComponent(msg)}`;
+    link.setAttribute("aria-label", `dm to reserve the ${name.textContent.trim()} on whatsapp`);
+  });
 
   /* ---------- hero starfield: pink + gold twinkles ---------- */
   const starLayer = document.querySelector("[data-starfield]");

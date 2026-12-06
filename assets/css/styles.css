@@ -476,6 +476,22 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .card__dm:hover { color: var(--gold); border-color: var(--gold); }
 .rail__hint { text-align: center; font-size: .75rem; letter-spacing: .3em; text-transform: lowercase; color: var(--ink-faint); margin: var(--s-2) 0 0; }
+.rail__progress {
+  position: relative; max-width: 320px; margin: var(--s-2) auto 0;
+  height: 4px; border-radius: var(--r-pill);
+  background: rgba(36, 16, 33, .12);
+  overflow: hidden;
+}
+.rail__progress-fill {
+  position: absolute; inset: 0;
+  transform-origin: left center; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--star-pink), var(--star-gold));
+  border-radius: inherit;
+  transition: transform .12s linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail__progress-fill { transition: none; }
+}
 
 /* ---------- archive ---------- */
 .archive { padding: var(--s-7) 0; }
